@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000, #0a0a0a, #111111, #000000);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            color: #ffffff;
+        }
+
+        .floating-icon:nth-child(odd) {
+            animation-delay: -2s;
+        }
+
+        .floating-icon:nth-child(even) {
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-10px) rotate(-3deg);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translateY(-30px) rotate(8deg);
+                opacity: 0.7;
+            }
+        }
+
+        .main-container {
+            width: 900px;
+            height: 550px;
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .split-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .split-container.signup-mode {
+            flex-direction: row-reverse;
+        }
+
+        .image-section {
+            flex: 1;
+            background: linear-gradient(45deg, rgba(33, 150, 243, 0.8), rgba(233, 30, 99, 0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding : 40px;
+            transition: all 0.8s ease;
+        }
+.image-placeholder {
+    width: 410px;
+    height: 410px;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-bottom: 20px;
+    border: none;
+}
+
+
+        .image-placeholder:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .image-text {
+            color: white;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mode-switch {
+            display: flex;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .switch-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .switch-btn.active {
+            background: linear-gradient(45deg, #2196F3, #E91E63);
+            color: white;
+        }
+
+        .form-container {
+            flex: 1;
+        }
+
+        .page-title {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.4);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #2196F3, #E91E63);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #ffffff;
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating educational icons -->
+    <div class="floating-icon" style="top: 10%; left: 15%;">🎓</div>
+    <div class="floating-icon" style="top: 20%; right: 20%;">💼</div>
+    <div class="floating-icon" style="top: 60%; left: 10%;">💻</div>
+    <div class="floating-icon" style="top: 15%; right: 10%;">🎓</div>
+    <div class="floating-icon" style="top: 70%; right: 15%;">💼</div>
+    <div class="floating-icon" style="bottom: 20%; left: 20%;">💻</div>
+    <div class="floating-icon" style="bottom: 15%; right: 25%;">🎓</div>
+    <div class="floating-icon" style="top: 45%; left: 5%;">💼</div>
+    <div class="floating-icon" style="top: 80%; right: 8%;">💻</div>
+    <div class="floating-icon" style="top: 35%; right: 5%;">🎓</div>
+    <div class="floating-icon" style="bottom: 30%; left: 8%;">💼</div>
+    <div class="floating-icon" style="top: 25%; left: 25%;">💻</div>
+
+    <div class="main-container">
+        <div class="split-container" id="splitContainer">
+<!-- Image Section -->
+<div class="image-section">
+    <img src="psit.jpg" alt="PSIT" style="width:410px; height:410px; border-radius:15px; margin-bottom:20px;">
+    <div class="image-text" id="imageText">
+        Welcome to PSIT – Secure Login Portal
+    </div>
+</div>
+
+    
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="mode-switch">
+                    <button class="switch-btn active" id="loginBtn" onclick="switchToLogin()">Login</button>
+                    <button class="switch-btn" id="signupBtn" onclick="switchToSignup()">Sign Up</button>
+                </div>
+
+                <div class="form-container">
+                    <!-- Login Form -->
+                  <!-- Login Form -->
+<div class="form active" id="loginForm">
+    <h2 class="page-title">Welcome Back</h2>
+    <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+        <div class="forgot-password">
+            <a href="#" onclick="showAlert('Password reset functionality coming soon!')">Forgot Password?</a>
+        </div>
+    </form>
+</div>
+
+                    <!-- Sign Up Form -->
+                    <div class="form" id="signupForm">
+                        <h2 class="page-title">Join Us</h2>
+                        <form onsubmit="handleSignup(event)">
+                            <div class="form-group">
+                                <label for="signupName">Full Name</label>
+                                <input type="text" id="signupName" name="name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupEmail">Email</label>
+                                <input type="email" id="signupEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupPassword">Password</label>
+                                <input type="password" id="signupPassword" name="password" placeholder="Create a password" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+let isSignupMode = false;
+
+function switchToLogin() {
+    isSignupMode = false;
+    updateLayout();
+    updateActiveForm('login');
+}
+
+function switchToSignup() {
+    isSignupMode = true;
+    updateLayout();
+    updateActiveForm('signup');
+}
+
+function updateLayout() {
+    const container = document.getElementById('splitContainer');
+    const imageText = document.getElementById('imageText');
+    
+    if (isSignupMode) {
+        container.classList.add('signup-mode');
+        imageText.textContent = 'Start your learning journey with us at PSIT!';
+    } else {
+        container.classList.remove('signup-mode');
+        imageText.textContent = 'Welcome back to PSIT – Secure Login Portal!';
+    }
+}
+
+function updateActiveForm(activeForm) {
+    // Update buttons
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    
+    if (activeForm === 'login') {
+        loginBtn.classList.add('active');
+        signupBtn.classList.remove('active');
+    } else {
+        signupBtn.classList.add('active');
+        loginBtn.classList.remove('active');
+    }
+
+    // Update forms
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    
+    if (activeForm === 'login') {
+        loginForm.classList.add('active');
+        signupForm.classList.remove('active');
+    } else {
+        signupForm.classList.add('active');
+        loginForm.classList.remove('active');
+    }
+}
+
+function showAlert(message) {
+    alert(message);
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    showAlert('Login functionality would be implemented here!');
+}
+
+function handleSignup(e) {
+    e.preventDefault();
+    showAlert('Sign up functionality would be implemented here!');
+}
+
+// Floating icons animation
+function animateIcons() {
+    const icons = document.querySelectorAll('.floating-icon');
+    icons.forEach(icon => {
+        const randomDelay = Math.random() * 2;
+        const randomDuration = 4 + Math.random() * 4;
+        icon.style.animationDelay = `-${randomDelay}s`;
+        icon.style.animationDuration = `${randomDuration}s`;
+    });
+}
+
+animateIcons();
+</script>
+
+</body>
+</html>
